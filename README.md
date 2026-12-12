@@ -1,36 +1,39 @@
 # Naiwa-Gatekeeper
 
-极简防摸鱼 Windows 桌面小组件（基于 **Tauri v2 + Rust + WebView2**），设计灵感来自于 [zokuzoku/cat-gatekeeper](https://github.com/zokuzoku/cat-gatekeeper)：专注期间本地监测前台窗口，一旦刷视频或逛摸鱼站点超过设定时间，就会在纯透明桌面上召唤巨型奶蛙入场捧腹大笑提醒你回归专注。
+第一次看到 [cat-gatekeeper](https://github.com/zokuzoku/cat-gatekeeper) 的时候我就在想：**既然有猫猫守卫，怎么能没有一个奶蛙守卫呢？**
 
-## 功能特点
+与其被一本正经的弹窗说教，不如摸鱼超时时直接让一只占满整个屏幕的巨型奶蛙冲出来，当着你的面捧腹大笑——于是就顺手用 **Tauri v2 + Rust** 做了这个 Windows 防摸鱼小组件。平时处于自由时间不打扰，点一下「开始专注」开始计时，专注期间跑去刷视频超时就会把奶蛙招出来。
 
-- **暗黑无边框极简小组件**（`344 × 436`）：默认处于自由时间不打扰，点击「开始专注」启动倒计时监督；也支持在设置中开启「全天监控」。
-- **极简无框透明动画（60 FPS GPU 渲染）**：
-  - **2 秒静音偷瞄**：超时前最后 2 秒在右下角悄悄探头 + 极简倒计时胶囊。
-  - **巨型奶蛙霸屏大笑**：完全透明背景（无横幅、无弹幕），约 `92vh` 巨型奶蛙从右侧 1.2 秒奔跑入场，站定后切换 121 帧高清 3D 捧腹大笑并同步播放爆笑原声，配极简半透明大号数字计时器。
-  - **四边弹跳分身 & 二进宫暴击**：超时后继续赖着不走每 15 秒升级逼近并爆出满屏弹跳分身；退场后 60 秒内再次摸鱼直接触发二进宫暴击。
-  - **一遍委屈退场 & 专注欢呼**：切回工作窗口保持 3 秒自动退场，或随时按全局快捷键（默认 `Alt+Q`，支持自定义录制）触发 0.8 秒委屈退场；专注倒计时完成弹出欢呼礼花。
-- **零联网、纯本地单文件**：通过 Windows 原生 Win32 API 实时判断前台窗口标题与进程名，支持关键词 / 进程名 / 白名单胶囊标签管理与单实例托盘唤醒。
+## 怎么玩
 
-## 快速使用
+- **暗黑无边框小组件**（`344 × 436`）：首页只留专注倒计时、开始按钮和两个时长调节，关闭窗口自动缩进托盘。
+- **纯透明无框霸屏**：
+  - **偷瞄**：超时前最后 2 秒在右下角静音探头倒数。
+  - **巨型大笑**：无黑幕、无横幅、无弹幕，一只约 `92vh` 的大奶蛙从屏幕右侧跑进正中央，站定直接开笑（121 帧高清 3D 捧腹大笑 + 原声），旁边只挂一个半透明大数字计时器。
+  - **分身 & 二进宫**：大笑后赖着不走每 15 秒爆出一波满屏弹跳分身；刚退场 1 分钟内又偷看摸鱼窗口直接二进宫暴击。
+  - **退场 & 欢呼**：切回工作窗口 3 秒自动委屈退场（只播一遍动画，不拖沓），也可以随时按全局快捷键（默认 `Alt+Q`，设置里可改）一键让它退场；专注倒计时走完会弹出欢呼礼花。
+- **纯本地运行**：直接用 Windows 原生 API 读前台窗口标题和进程名，不联网、不上传，关键词/进程/白名单都在设置里用标签增删。
 
-1. 前往 [Releases](https://github.com/CxHsin/Naiwa-Gatekeeper/releases) 下载单文件 **`Naiwa-Gatekeeper.exe`**，双击即可运行（无需安装任何运行时，依赖系统内置 WebView2）。
-2. 关闭窗口自动缩至右下角系统托盘；再次双击 exe 或点击托盘图标即可呼出。
+## 下载使用
+
+直接去 [Releases](https://github.com/CxHsin/Naiwa-Gatekeeper/releases) 下载单文件 **`Naiwa-Gatekeeper.exe`**，双击就能用（依赖 Windows 自带 WebView2，无需额外装环境）。
+
+> 关掉窗口后会藏在右下角托盘继续运行，再次双击 exe 或点托盘图标都能把它叫出来。
 
 ## 从源码构建
 
-需要已安装 [Rust](https://www.rust-lang.org/) 工具链与 Visual Studio C++ 生成工具（Windows）：
+本地装好 [Rust](https://www.rust-lang.org/) 和 Windows C++ 生成工具后：
 
 ```powershell
 cd naiwa-watch-tauri/src-tauri
 cargo build --release
 ```
 
-编译产物位于 `naiwa-watch-tauri/src-tauri/target/release/Naiwa-Gatekeeper.exe`。
+产物在 `naiwa-watch-tauri/src-tauri/target/release/Naiwa-Gatekeeper.exe`。
 
-## 致谢与素材声明
+## 致谢
 
-- 灵感与极简霸屏交互参考：[zokuzoku/cat-gatekeeper](https://github.com/zokuzoku/cat-gatekeeper)
-- 奶蛙动作序列与原声素材来源于开源社区：[Nailong-Studio/NaiWa-Wallpaper](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[LynnShaw/naiwa-pet](https://github.com/LynnShaw/naiwa-pet)
+- 灵感来源：[zokuzoku/cat-gatekeeper](https://github.com/zokuzoku/cat-gatekeeper)
+- 奶蛙动画与原声素材来自开源社区：[Nailong-Studio/NaiWa-Wallpaper](https://github.com/Nailong-Studio/NaiWa-Wallpaper)、[LynnShaw/naiwa-pet](https://github.com/LynnShaw/naiwa-pet)
 
-> 本项目代码采用 MIT 协议开源，仅作个人学习与趣味娱乐用途；相关奶蛙视觉与音频素材版权归原作者及社区创作者所有。
+代码采用 MIT 协议开源，纯属整活与个人学习，相关角色与音频素材版权归原作者及社区创作者所有。
