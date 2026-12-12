@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naiwa-Gatekeeper Overlay</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+    /* 借鉴 cat-gatekeeper：极简暗底白字大号数字计时器 */
+    #bigTimer {
+      position: fixed;
+      top: 18vh;
+      left: 22vw;
+      transform: translateX(-50%) scale(0.92);
+      opacity: 0;
+      padding: 22px 34px;
+      border-radius: 22px;
+      background: rgba(15, 15, 16, 0.58);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: clamp(64px, 7.5vw, 118px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -2px;
+      line-height: 1;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+    #bigTimer.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    #bigTimer.relapse {
+      background: rgba(180, 32, 32, 0.68);
+    }
+    /* 极简小胶囊（用于偷瞄倒计时 & 专注完成轻提示） */
+    #cornerPill {
+      position: fixed;
+      right: 36px;
+      bottom: 248px;
+      opacity: 0;
+      transform: translateY(14px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 15, 16, 0.62);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s ease, background 0.2s ease;
+      z-index: 10;
+    }
+    #cornerPill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #cornerPill.urgent {
+      background: rgba(190, 38, 38, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="bigTimer">0:15</div>
+  <div id="cornerPill">0:04</div>
+  <script src="overlay.js"></script>
+</body>
+</html>

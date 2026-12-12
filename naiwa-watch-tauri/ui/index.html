@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naiwa-Gatekeeper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="window-frame">
+    <!-- 无边框自定义拖拽顶栏 -->
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <img src="assets/laugh.png" alt="" class="brand-icon" data-tauri-drag-region />
+        <span class="brand-name" data-tauri-drag-region>Naiwa-Gatekeeper</span>
+        <span id="statusDot" class="dot" data-tauri-drag-region></span>
+      </div>
+      <div class="win-controls">
+        <button id="btnToggleSettings" class="icon-btn" title="设置">
+          <!-- 齿轮图标 -->
+          <svg id="icoGear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <!-- 返回图标 -->
+          <svg id="icoBack" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <button id="btnMinimize" class="icon-btn" title="最小化">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="12" x2="18" y2="12"></line>
+          </svg>
+        </button>
+        <button id="btnClose" class="icon-btn close-btn" title="隐藏到托盘">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 视图 1：极简专注主界面 -->
+    <main id="viewHome" class="view active">
+      <div class="hero-stage">
+        <div id="clockDisplay" class="clock">45:00</div>
+        <div id="statusSub" class="status-sub">准备专注</div>
+        <div class="hairline-track">
+          <div id="progFill" class="hairline-fill"></div>
+        </div>
+      </div>
+
+      <div class="cta-area">
+        <button id="btnDismiss" class="btn-dismiss hidden">让奶蛙退场</button>
+        <button id="btnStartFocus" class="btn-primary">开始专注</button>
+        <div id="runningActions" class="split-actions hidden">
+          <button id="btnSnoozeNow" class="btn-secondary">歇 15 分钟</button>
+          <button id="btnCancelSnooze" class="btn-secondary accent hidden">结束休息</button>
+          <button id="btnStopFocus" class="btn-secondary muted">结束专注</button>
+        </div>
+      </div>
+
+      <div class="quick-panel">
+        <div class="quick-row">
+          <span class="q-label">专注时长</span>
+          <div class="stepper" data-step="5" data-min="1" data-max="180">
+            <button class="step-btn" data-dir="-1">−</button>
+            <input id="inpFocusMin" type="number" min="1" max="180" value="45" />
+            <span class="step-unit">分</span>
+            <button class="step-btn" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="q-divider"></div>
+        <div class="quick-row">
+          <span class="q-label">摸鱼超时</span>
+          <div class="stepper" data-step="5" data-min="5" data-max="7200">
+            <button class="step-btn" data-dir="-1">−</button>
+            <input id="inpThreshold" type="number" min="5" max="7200" value="15" />
+            <span class="step-unit">秒</span>
+            <button class="step-btn" data-dir="1">+</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 视图 2：二级设置页（设置 + 规则） -->
+    <section id="viewSettings" class="view">
+      <div class="seg-bar">
+        <button class="seg-btn active" data-sub="prefs">设置</button>
+        <button class="seg-btn" data-sub="rules">规则</button>
+      </div>
+
+      <!-- 子页：设置 -->
+      <div id="sub-prefs" class="sub-pane active">
+        <div class="pref-list">
+          <div class="pref-row">
+            <span>全天监控</span>
+            <label class="switch">
+              <input id="chkEnabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="pref-row">
+            <span>退场快捷键</span>
+            <button id="btnHotkey" class="keycap" title="点击后按下组合键">Alt+Q</button>
+          </div>
+
+          <div class="pref-row">
+            <span>单次休息</span>
+            <div class="pill-group">
+              <button class="pill snooze-preset" data-mins="5">5分</button>
+              <button class="pill snooze-preset" data-mins="10">10分</button>
+              <button class="pill snooze-preset" data-mins="15">15分</button>
+              <button class="pill snooze-preset" data-mins="30">30分</button>
+            </div>
+          </div>
+
+          <div class="pref-row sound-block">
+            <div class="sound-head">
+              <span>大笑音效</span>
+              <label class="switch">
+                <input id="chkSound" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="vol-row">
+              <input id="rngVolume" type="range" min="0" max="100" value="85" />
+              <span id="lblVolume" class="vol-val">85%</span>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <span>效果测试</span>
+            <div class="pill-group">
+              <button class="pill pv-chip" data-action="peek">偷瞄</button>
+              <button class="pill pv-chip" data-action="laugh">大笑</button>
+              <button class="pill pv-chip" data-action="escalate">分身</button>
+              <button class="pill pv-chip" data-action="praise">欢呼</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-foot">
+          <span class="ver-tag">托盘常驻运行</span>
+          <button id="btnQuit" class="quit-link">完全退出</button>
+        </div>
+      </div>
+
+      <!-- 子页：规则 -->
+      <div id="sub-rules" class="sub-pane">
+        <div class="rule-head">
+          <div class="pill-group">
+            <button class="pill rule-tab active" data-rule="keywords">关键词</button>
+            <button class="pill rule-tab" data-rule="processes">进程</button>
+            <button class="pill rule-tab" data-rule="whitelist">白名单</button>
+          </div>
+          <span id="ruleCount" class="rule-count">0</span>
+        </div>
+
+        <div class="tag-add">
+          <input id="inpAddTag" type="text" placeholder="回车添加关键词" />
+          <button id="btnAddTag" class="add-btn">添加</button>
+        </div>
+
+        <div id="tagList" class="tag-list"></div>
+      </div>
+    </section>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

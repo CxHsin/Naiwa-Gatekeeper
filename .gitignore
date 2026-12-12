@@ -1,0 +1,18 @@
+# Rust / Tauri build artifacts
+**/target/
+**/*.rs.bk
+
+# Compiled binaries (distributed via GitHub Releases)
+*.exe
+*.msi
+*.nsis
+
+# Local user config & mirror overrides
+naiwa_config.json
+**/.cargo/config.toml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
