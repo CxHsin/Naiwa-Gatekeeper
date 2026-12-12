@@ -1,6 +1,6 @@
 # Naiwa-Gatekeeper
 
-极简防摸鱼 Windows 桌面小组件（基于 **Tauri v2 + Rust + WebView2**）：专注期间本地监测前台窗口，一旦刷视频或逛摸鱼站点超过设定时间，就会在纯透明桌面上召唤巨型奶蛙入场捧腹大笑提醒你回归专注。
+极简防摸鱼 Windows 桌面小组件（基于 **Tauri v2 + Rust + WebView2**），设计灵感来自于 [zokuzoku/cat-gatekeeper](https://github.com/zokuzoku/cat-gatekeeper)：专注期间本地监测前台窗口，一旦刷视频或逛摸鱼站点超过设定时间，就会在纯透明桌面上召唤巨型奶蛙入场捧腹大笑提醒你回归专注。
 
 ## 功能特点
 
